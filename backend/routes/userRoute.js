@@ -7,6 +7,10 @@ const passport = require("../middlewares/passportMiddleware");
 router.post("/register", register);
 router.post("/login", login);
 router.get(
+  "/auth/google",
+  passport.authenticate("google", { scope: ["profile", "email"] })
+);
+router.get(
   "/profile",
   passport.authenticate("jwt", { session: false }),
   profile
