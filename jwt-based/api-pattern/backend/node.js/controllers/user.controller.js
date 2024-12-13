@@ -1,5 +1,8 @@
 const { createUser, findUserByEmail } = require("../models/user.model");
-const { hashPassword, comparePassword } = require("../utils/hashPassword");
+const hashPassword = require("../utils/hashPassword");
+const comparePassword = require("../utils/comparePassword");
+const generateToken = require("../utils/generateToken");
+const decodeToken = require("../utils/decodeToken");
 
 const headers = {
   "Content-Type": "application/json",
@@ -9,7 +12,7 @@ const profile = async (req, res) => {
   try {
     const authHeader = req.headers["authorization"];
 
-    if (!authHeader || !authHeader.startsWith("Basic ")) {
+    if (!authHeader || !authHeader.startsWith("Bearer")) {
       res.writeHead(401, headers);
       res.end(
         JSON.stringify({
@@ -19,25 +22,19 @@ const profile = async (req, res) => {
       return;
     }
 
-    const base64Credentials = authHeader.split(" ")[1];
-    const credentials = Buffer.from(base64Credentials, "base64").toString(
-      "ascii"
-    );
-    const [email, password] = credentials.split(":");
+    const token = authHeader.split(" ")[1];
 
-    // Find the user by email
-    const user = await findUserByEmail(email);
+    try {
+      const decode = decodeToken(token);
+      console.log("decode", decode);
+      const user = await findUserByEmail(decode.email);
 
-    if (!user) {
-      res.writeHead(404, headers);
-      res.end(JSON.stringify({ message: "User not found" }));
-      return;
-    }
+      if (!user) {
+        res.writeHead(404, headers);
+        res.end(JSON.stringify({ message: "User not found" }));
+        return;
+      }
 
-    // Validate password
-    const isPasswordCorrect = await comparePassword(password, user.password);
-
-    if (isPasswordCorrect) {
       // Return user profile information
       res.writeHead(200, headers);
       res.end(
@@ -49,9 +46,13 @@ const profile = async (req, res) => {
           },
         })
       );
-    } else {
+    } catch (error) {
       res.writeHead(403, headers);
-      res.end(JSON.stringify({ message: "Forbidden: Incorrect credentials" }));
+      res.end(
+        JSON.stringify({
+          message: "Forbidden: Invalid token",
+        })
+      );
     }
   } catch (error) {
     res.writeHead(500, headers);
@@ -115,19 +116,22 @@ const login = async (req, res) => {
       const isPasswordCorrect = await comparePassword(password, user.password);
 
       if (isPasswordCorrect) {
-        const authHeader = `Basic ${Buffer.from(
-          `${email}:${password}`
-        ).toString("base64")}`;
+        // Generate a JWT token
+        const token = generateToken(user);
 
         res.writeHead(200, {
           ...headers,
-          Authorization: authHeader,
         });
 
         res.end(
           JSON.stringify({
             message: "Login successful",
-            user: { _id: user._id, name: user.name, email: user.email },
+            user: {
+              _id: user._id,
+              name: user.name,
+              email: user.email,
+              token: token,
+            },
           })
         );
       } else {
