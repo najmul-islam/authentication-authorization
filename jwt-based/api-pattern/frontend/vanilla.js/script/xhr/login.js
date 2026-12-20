@@ -1,44 +1,50 @@
-var login = document.getElementById("login");
+// Login with XMLHttpRequest (needs ../auth.js loaded first)
 
-login.addEventListener("submit", function (event) {
-  event.preventDefault();
+if (requireGuest()) {
+  var loginForm = document.getElementById("login");
 
-  var formData = new FormData(login);
+  // messages passed from other pages through the URL
+  var params = new URLSearchParams(window.location.search);
+  if (params.has("registered")) {
+    showMessage("Registration successful. Please log in.", "success");
+  } else if (params.has("expired")) {
+    showMessage("Your session has expired. Please log in again.", "info");
+  }
 
-  var xhr = new XMLHttpRequest();
-  xhr.open("POST", "http://localhost:5000/api/user/login", true);
+  loginForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-  xhr.setRequestHeader("Content-Type", "application/json");
+    var formData = new FormData(loginForm);
+    var loginData = {
+      email: formData.get("email"),
+      password: formData.get("password"),
+    };
 
-  xhr.onload = function () {
-    if (xhr.status === 200) {
-      // Assuming 200 for successful login
-      alert("Login successful!");
+    var button = loginForm.querySelector("button[type=submit]");
+    button.disabled = true;
 
-      // Assuming the server responds with a token or user data in JSON
-      const response = JSON.parse(xhr.responseText);
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", API_URL + "/login", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
 
-      // Optionally, save the token to localStorage or cookies
-      // localStorage.setItem('authToken', response.token);
+    xhr.onload = function () {
+      button.disabled = false;
 
-      // Redirect to the profile page
-      window.location.href = "/profile.html"; // Adjust as needed
-    } else {
-      // Handle errors (e.g., invalid credentials)
-      alert("Login failed: " + xhr.status);
-      console.log("Error:", xhr.responseText);
-    }
-  };
+      if (xhr.status === 200) {
+        // response: { message, user: { _id, name, email }, token }
+        var response = JSON.parse(xhr.responseText);
+        saveAuth(response.token, response.user);
+        window.location.href = "./profile.html";
+      } else {
+        showMessage(errorMessage(xhr));
+      }
+    };
 
-  xhr.onerror = function () {
-    alert("Request failed. Please try again.");
-  };
+    xhr.onerror = function () {
+      button.disabled = false;
+      showMessage("Cannot reach the server. Is the backend running?");
+    };
 
-  // Send the login credentials as JSON
-  var loginData = {
-    email: formData.get("email"),
-    password: formData.get("password"),
-  };
-
-  xhr.send(JSON.stringify(loginData));
-});
+    xhr.send(JSON.stringify(loginData));
+  });
+}

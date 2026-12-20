@@ -1,46 +1,40 @@
-// Get the registration form
-var register = document.getElementById("register");
+// Register with XMLHttpRequest (needs ../auth.js loaded first)
 
-// Add a submit event listener
-register.addEventListener("submit", function (event) {
-  // Prevent the default form submission behavior
-  event.preventDefault();
+if (requireGuest()) {
+  var registerForm = document.getElementById("register");
 
-  // Gather form data
-  var formData = new FormData(register);
+  registerForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-  // Create the data object to send as JSON
-  var data = {
-    name: formData.get("name"),
-    email: formData.get("email"),
-    password: formData.get("password"),
-  };
-  console.log("data", data);
+    var formData = new FormData(registerForm);
+    var data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      password: formData.get("password"),
+    };
 
-  // Create an XMLHttpRequest instance
-  var xhr = new XMLHttpRequest();
-  xhr.open("POST", "http://localhost:5000/api/user/register", true);
+    var button = registerForm.querySelector("button[type=submit]");
+    button.disabled = true;
 
-  // Set the Content-Type header to application/json
-  xhr.setRequestHeader("Content-Type", "application/json");
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", API_URL + "/register", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
 
-  // Define the response handling logic
-  xhr.onload = function () {
-    if (xhr.status === 201) {
-      alert("Registration successful!");
-      window.location.href = "/login.html";
-    } else {
-      // Display an error alert and log the server response
-      alert("Registration failed. Status: " + xhr.status);
-      console.log("Error:", xhr.responseText);
-    }
-  };
+    xhr.onload = function () {
+      button.disabled = false;
 
-  // Handle network errors
-  xhr.onerror = function () {
-    alert("Network error. Please check your connection and try again.");
-  };
+      if (xhr.status === 201) {
+        window.location.href = "./login.html?registered=1";
+      } else {
+        showMessage(errorMessage(xhr));
+      }
+    };
 
-  // Send the data as a JSON string
-  xhr.send(JSON.stringify(data));
-});
+    xhr.onerror = function () {
+      button.disabled = false;
+      showMessage("Cannot reach the server. Is the backend running?");
+    };
+
+    xhr.send(JSON.stringify(data));
+  });
+}
