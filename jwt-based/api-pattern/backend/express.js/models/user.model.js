@@ -22,15 +22,13 @@ const userSchema = mongoose.Schema(
   { timestamps: true }
 );
 
-userSchema.pre("save", async function (next) {
-  try {
-    if (this.isNew) {
-      const salt = await bcrypt.genSalt(10);
-      const hashedPassword = await bcrypt.hash(this.password, salt);
-      this.password = hashedPassword;
-      next();
-    }
-  } catch (error) {}
+// hash the password before saving, but only when it is new or changed
+// (an async hook needs no next(): mongoose waits for the promise,
+// and a thrown error stops the save)
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;
+  const salt = await bcrypt.genSalt(10);
+  this.password = await bcrypt.hash(this.password, salt);
 });
 
 userSchema.methods.isValidPassword = async function (password) {

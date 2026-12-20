@@ -1,12 +1,12 @@
 const mongoose = require("mongoose");
 
-const connectDB = (url) => {
-  try {
-    const conn = mongoose.connect(url, {
-      useNewUrlParser: true,
-    });
-    console.log(`mongodb connected`.cyan.underline);
-    return conn;
-  } catch (error) {}
+// keep mongoose 6 behaviour and silence the mongoose 7 warning
+mongoose.set("strictQuery", true);
+
+const connectDB = async (url) => {
+  const conn = await mongoose.connect(url);
+  console.log(`mongodb connected: ${conn.connection.host}`.cyan.underline);
+  return conn;
 };
+
 module.exports = connectDB;

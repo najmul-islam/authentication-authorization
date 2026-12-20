@@ -1,4 +1,8 @@
-const { createUser, findUserByEmail } = require("../models/user.model");
+const {
+  createUser,
+  findUserByEmail,
+  findUserById,
+} = require("../models/user.model");
 const hashPassword = require("../utils/hashPassword");
 const comparePassword = require("../utils/comparePassword");
 const generateToken = require("../utils/generateToken");
@@ -8,153 +12,142 @@ const headers = {
   "Content-Type": "application/json",
 };
 
-const profile = async (req, res) => {
-  try {
-    const authHeader = req.headers["authorization"];
-
-    if (!authHeader || !authHeader.startsWith("Bearer")) {
-      res.writeHead(401, headers);
-      res.end(
-        JSON.stringify({
-          message: "Unauthorized: Missing or invalid Authorization header",
-        })
-      );
-      return;
-    }
-
-    const token = authHeader.split(" ")[1];
-
-    try {
-      const decode = decodeToken(token);
-      console.log("decode", decode);
-      const user = await findUserByEmail(decode.email);
-
-      if (!user) {
-        res.writeHead(404, headers);
-        res.end(JSON.stringify({ message: "User not found" }));
-        return;
-      }
-
-      // Return user profile information
-      res.writeHead(200, headers);
-      res.end(
-        JSON.stringify({
-          user: {
-            _id: user._id,
-            name: user.name,
-            email: user.email,
-          },
-        })
-      );
-    } catch (error) {
-      res.writeHead(403, headers);
-      res.end(
-        JSON.stringify({
-          message: "Forbidden: Invalid token",
-        })
-      );
-    }
-  } catch (error) {
-    res.writeHead(500, headers);
-    res.end(JSON.stringify({ message: "Server error", error: error.message }));
-  }
+// send a JSON response
+const send = (res, status, data) => {
+  res.writeHead(status, headers);
+  res.end(JSON.stringify(data));
 };
 
-const register = async (req, res) => {
-  try {
+// read the request body and parse it as JSON
+const readBody = (req) =>
+  new Promise((resolve, reject) => {
     let body = "";
     req.on("data", (chunk) => {
       body += chunk.toString();
     });
-
-    req.on("end", async () => {
-      const { name, email, password } = JSON.parse(body);
-
-      if (!name || !email || !password) {
-        res.writeHead(400, headers);
-        res.end(JSON.stringify({ message: "Missing required fields" }));
-        return;
+    req.on("end", () => {
+      try {
+        resolve(body ? JSON.parse(body) : {});
+      } catch (error) {
+        reject(new Error("Invalid JSON body"));
       }
+    });
+    req.on("error", reject);
+  });
 
-      if (await findUserByEmail(email)) {
-        res.writeHead(400, headers);
-        res.end(JSON.stringify({ message: "Email already in use" }));
-      }
+// public user data (never send the password)
+const toPublicUser = (user) => ({
+  _id: user._id,
+  name: user.name,
+  email: user.email,
+});
 
-      const hashedPassword = await hashPassword(password);
+// GET /api/user/profile
+const profile = async (req, res) => {
+  try {
+    const authHeader = req.headers["authorization"];
 
-      const userData = { name, email, password: hashedPassword };
-      const user = await createUser(userData);
-      res.writeHead(201, headers);
-      res.end(
-        JSON.stringify({ message: "User registered successfully", user })
-      );
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return send(res, 401, {
+        message: "Unauthorized: Missing or invalid Authorization header",
+      });
+    }
+
+    const token = authHeader.split(" ")[1];
+
+    let decoded;
+    try {
+      decoded = decodeToken(token);
+    } catch (error) {
+      return send(res, 401, { message: "Unauthorized: Invalid token" });
+    }
+
+    const user = await findUserById(decoded._id);
+
+    if (!user) {
+      return send(res, 404, { message: "User not found" });
+    }
+
+    send(res, 200, { user: toPublicUser(user) });
+  } catch (error) {
+    send(res, 500, { message: "Server error", error: error.message });
+  }
+};
+
+// POST /api/user/register
+const register = async (req, res) => {
+  let data;
+  try {
+    data = await readBody(req);
+  } catch (error) {
+    return send(res, 400, { message: error.message });
+  }
+
+  try {
+    const { name, password } = data;
+    const email = (data.email || "").trim().toLowerCase();
+
+    if (!name || !email || !password) {
+      return send(res, 400, { message: "Missing required fields" });
+    }
+
+    if (await findUserByEmail(email)) {
+      return send(res, 400, { message: "Email already in use" });
+    }
+
+    const hashedPassword = await hashPassword(password);
+    const userData = { name, email, password: hashedPassword };
+    const result = await createUser(userData);
+
+    send(res, 201, {
+      message: "User registered successfully",
+      user: { _id: result.insertedId, name, email },
     });
   } catch (error) {
-    res.writeHead(500, headers);
-    res.end(JSON.stringify({ message: "server error", error: error.message }));
+    send(res, 500, { message: "Server error", error: error.message });
   }
 };
 
+// POST /api/user/login
 const login = async (req, res) => {
-  let body = "";
-  req.on("data", (chunk) => {
-    body += chunk.toString();
-  });
+  let data;
+  try {
+    data = await readBody(req);
+  } catch (error) {
+    return send(res, 400, { message: error.message });
+  }
 
-  req.on("end", async () => {
-    try {
-      const { email, password } = JSON.parse(body);
-      const user = await findUserByEmail(email);
+  try {
+    const { password } = data;
+    const email = (data.email || "").trim().toLowerCase();
 
-      if (!user) {
-        res.writeHead(404, headers);
-        res.end(JSON.stringify({ message: "User not found" }));
-        return;
-      }
-
-      const isPasswordCorrect = await comparePassword(password, user.password);
-
-      if (isPasswordCorrect) {
-        // Generate a JWT token
-        const token = generateToken(user);
-
-        res.writeHead(200, {
-          ...headers,
-        });
-
-        res.end(
-          JSON.stringify({
-            message: "Login successful",
-            user: {
-              _id: user._id,
-              name: user.name,
-              email: user.email,
-              token: token,
-            },
-          })
-        );
-      } else {
-        res.writeHead(401, headers);
-        res.end(JSON.stringify({ message: "Invalid credentials" }));
-      }
-    } catch (error) {
-      res.writeHead(500, headers);
-      res.end(
-        JSON.stringify({ message: "server error", error: error.message })
-      );
+    if (!email || !password) {
+      return send(res, 400, { message: "Email and password are required" });
     }
-  });
+
+    const user = await findUserByEmail(email);
+
+    // same message for "no user" and "wrong password",
+    // so nobody can find out which emails are registered
+    if (!user || !(await comparePassword(password, user.password))) {
+      return send(res, 401, { message: "Invalid email or password" });
+    }
+
+    send(res, 200, {
+      message: "Login successful",
+      user: toPublicUser(user),
+      token: generateToken(user),
+    });
+  } catch (error) {
+    send(res, 500, { message: "Server error", error: error.message });
+  }
 };
 
+// GET /api/user/logout
+// JWT is stateless: the server keeps nothing, so logout happens on the
+// client by deleting the token. This route only confirms it.
 const logout = (req, res) => {
-  try {
-    res.writeHead(200, headers);
-    res.end(JSON.stringify({ message: "Logged out successfully" }));
-  } catch (error) {
-    res.writeHead(500, headers);
-    res.end(JSON.stringify({ message: "Server error", error: error.message }));
-  }
+  send(res, 200, { message: "Logged out successfully" });
 };
 
 module.exports = { profile, register, login, logout };

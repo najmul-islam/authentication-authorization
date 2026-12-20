@@ -1,5 +1,7 @@
 const errorHandler = (err, req, res, next) => {
-  let statusCode = res.statusCode === 200 ? 500 : res.statusCode;
+  // err.status is set by express.json() for a broken JSON body (400)
+  let statusCode =
+    res.statusCode !== 200 ? res.statusCode : err.status || err.statusCode || 500;
   let message = err.message;
 
   if (err.name === "CastError" && err.kind === "ObjectId") {
