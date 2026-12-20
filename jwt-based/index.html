@@ -1,48 +1,312 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JWT-based authentication | Authentication &amp; Authorization</title>
+    <meta name="description" content="The server signs a small JSON Web Token at login. The browser keeps it and sends it with every request. The server checks the signature and stores nothing." />
+    <meta name="author" content="Najmul Islam" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" href="../favicon.ico" type="image/x-icon" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <!-- generated page: same layout for every strategy -->
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script
-        src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp,container-queries"></script>
-    <title>Authentication Authorization</title>
-
-</head>
-
-<body>
-    <header class="bg-[#f8f8f8] sticky top-0 z-10">
-        <nav class="container mx-auto py-3 px-4 flex justify-between items-center ">
-            <a href="/" class="text-[#000000] font-semibold hidden md:block">Authentication Authorization</a>
-            <a href="/" class="text-[#000000] font-semibold block md:hidden">Auth</a>
-
-            <a href="https://github.com/najmul-islam/authentication-authorization" target="_blank"><img
-                    src="https://static.cdnlogo.com/logos/g/69/github-icon.svg" width="20" height="20"></a>
-        </nav>
+  <body class="bg-white text-slate-800 antialiased">
+    <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <a href="../index.html" class="flex shrink-0 items-center gap-2 font-semibold text-slate-900">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-indigo-600 text-sm text-white">A</span>
+          <span class="hidden lg:inline">Authentication &amp; Authorization</span>
+        </a>
+        <div class="flex items-center gap-1 overflow-x-auto text-sm">
+          <a href="../jwt-based/index.html" aria-current="page" class="whitespace-nowrap rounded-md bg-indigo-50 px-3 py-1.5 font-medium text-indigo-700">JWT</a>
+          <a href="../session-based/index.html" class="whitespace-nowrap rounded-md px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Session</a>
+          <a href="../token-based/index.html" class="whitespace-nowrap rounded-md px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Token</a>
+          <a href="../oauth-based/index.html" class="whitespace-nowrap rounded-md px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">OAuth</a>
+        </div>
+        <a href="https://github.com/najmul-islam/authentication-authorization" target="_blank" rel="noopener" class="hidden shrink-0 items-center gap-2 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-50 sm:inline-flex"><svg viewBox="0 0 16 16" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+      </nav>
     </header>
-    <main class="container mx-auto flex ">
-        <aside class="h-auto bg-[#F8F8F8]">
-            <ul class="flex flex-col gap-2 p-3">
-                <li><a href="/jwt-based">JWT-Based</a></li>
-                <li><a href="/oauth-based">OAuth-Based</a></li>
-                <li><a href="/session-based">Session-Based</a></li>
-                <li><a href="/token-based">Token-Based</a></li>
-            </ul>
-        </aside>
-        <section>
-            <h1>Hello world</h1>
-        </section>
+
+    <main>
+      <section class="border-b border-slate-200 bg-gradient-to-b from-indigo-50/60 to-white">
+        <div class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+          <p class="text-sm text-slate-500"><a href="../index.html" class="hover:text-slate-800">Home</a> <span class="mx-1">/</span> JWT</p>
+          <div class="mt-3 flex flex-wrap items-center gap-3">
+            <h1 class="text-3xl font-bold text-slate-900 md:text-4xl">JWT-based authentication</h1>
+            <span class="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700 ring-1 ring-amber-600/20">In progress</span>
+          </div>
+          <p class="mt-4 max-w-3xl text-lg text-slate-600">The server signs a small JSON Web Token at login. The browser keeps it and sends it with every request. The server checks the signature and stores nothing.</p>
+          <p class="mt-4 max-w-3xl text-sm text-slate-500">Start here if you are new: run the <a href="#run" class="font-medium text-indigo-600 hover:underline">Express.js backend</a> with the <strong>vanilla.js</strong> frontend.</p>
+        </div>
+      </section>
+
+      <div class="sticky top-[57px] z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+        <div class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 py-2">
+            <a href="#how" class="rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900">How it works</a>
+            <a href="#when" class="rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900">When to use it</a>
+            <a href="#code" class="rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900">Implementations</a>
+            <a href="#run" class="rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900">Run it locally</a>
+            <a href="#api" class="rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900">API reference</a>
+            <a href="#try" class="rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900">Try this</a>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-6xl px-4">
+        
+      <section id="how" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0">
+        <h2 class="text-2xl font-bold text-slate-900">How it works</h2>
+        <p class="mt-2 max-w-2xl text-slate-600">Follow one login from start to finish. Open DevTools → Network while you try it and you will see each step.</p>
+        
+        <ol class="mt-8 space-y-0">
+          
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            <span class="absolute left-4 top-9 h-[calc(100%-2.25rem)] w-px bg-slate-200" aria-hidden="true"></span>
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">1</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-sky-50 text-sky-700 ring-sky-600/20">Browser</span><span class="text-slate-400">→</span><span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-indigo-50 text-indigo-700 ring-indigo-600/20">Server</span>
+                <h3 class="font-semibold text-slate-900">Send email and password</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600"><code class="rounded bg-slate-100 px-1 text-[0.85em]">POST /api/user/login</code> with a JSON body.</div>
+            </div>
+          </li>
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            <span class="absolute left-4 top-9 h-[calc(100%-2.25rem)] w-px bg-slate-200" aria-hidden="true"></span>
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">2</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-indigo-50 text-indigo-700 ring-indigo-600/20">Server</span><span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-emerald-50 text-emerald-700 ring-emerald-600/20">Database</span>
+                <h3 class="font-semibold text-slate-900">Check the password</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600">Find the user by email and compare the password with the bcrypt hash.</div>
+            </div>
+          </li>
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            <span class="absolute left-4 top-9 h-[calc(100%-2.25rem)] w-px bg-slate-200" aria-hidden="true"></span>
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">3</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-indigo-50 text-indigo-700 ring-indigo-600/20">Server</span>
+                <h3 class="font-semibold text-slate-900">Sign a token</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600">Create a JWT holding the user's <code class="rounded bg-slate-100 px-1 text-[0.85em]">_id</code>, signed with <code class="rounded bg-slate-100 px-1 text-[0.85em]">JWT_SECRET</code>, valid for 30 days.</div>
+            </div>
+          </li>
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            <span class="absolute left-4 top-9 h-[calc(100%-2.25rem)] w-px bg-slate-200" aria-hidden="true"></span>
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">4</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-indigo-50 text-indigo-700 ring-indigo-600/20">Server</span><span class="text-slate-400">→</span><span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-sky-50 text-sky-700 ring-sky-600/20">Browser</span>
+                <h3 class="font-semibold text-slate-900">Return the token</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600">Response: <code class="rounded bg-slate-100 px-1 text-[0.85em]">{ message, user, token }</code>. The browser saves the token (here in <code class="rounded bg-slate-100 px-1 text-[0.85em]">localStorage</code>).</div>
+            </div>
+          </li>
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            <span class="absolute left-4 top-9 h-[calc(100%-2.25rem)] w-px bg-slate-200" aria-hidden="true"></span>
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">5</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-sky-50 text-sky-700 ring-sky-600/20">Browser</span><span class="text-slate-400">→</span><span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-indigo-50 text-indigo-700 ring-indigo-600/20">Server</span>
+                <h3 class="font-semibold text-slate-900">Call a protected route</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600"><code class="rounded bg-slate-100 px-1 text-[0.85em]">GET /api/user/profile</code> with the header <code class="rounded bg-slate-100 px-1 text-[0.85em]">Authorization: Bearer &lt;token&gt;</code>.</div>
+            </div>
+          </li>
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            <span class="absolute left-4 top-9 h-[calc(100%-2.25rem)] w-px bg-slate-200" aria-hidden="true"></span>
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">6</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-indigo-50 text-indigo-700 ring-indigo-600/20">Server</span>
+                <h3 class="font-semibold text-slate-900">Verify, no lookup needed</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600">Check the signature and expiry. If valid, load the user and answer 200. If missing, changed or expired: 401.</div>
+            </div>
+          </li>
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">7</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-sky-50 text-sky-700 ring-sky-600/20">Browser</span>
+                <h3 class="font-semibold text-slate-900">Logout</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600">Delete the token from storage. The server has nothing to delete, so a stolen token works until it expires.</div>
+            </div>
+          </li>
+        </ol>
+        <div class="mt-10 rounded-xl border border-slate-200 p-5">
+          <h3 class="font-semibold text-slate-900">What is inside a JWT?</h3>
+          <p class="mt-2 text-sm text-slate-600">Three Base64URL parts joined by dots: <code class="rounded bg-slate-100 px-1 text-[0.85em]">header.payload.signature</code>.</p>
+          <div class="mt-3 overflow-x-auto rounded-lg bg-slate-900 p-3 font-mono text-sm leading-6">
+            <span class="text-rose-300">eyJhbGciOiJIUzI1NiJ9</span><span class="text-slate-400">.</span><span class="text-violet-300">eyJfaWQiOiI2NWYxIiwiZXhwIjoxNzM...</span><span class="text-slate-400">.</span><span class="text-sky-300">SflKxwRJSMeKKF2QT4fwpM...</span>
+          </div>
+          <ul class="mt-3 grid gap-2 text-sm text-slate-600 md:grid-cols-3">
+            <li><span class="font-medium text-rose-600">Header</span>: the algorithm, e.g. HS256.</li>
+            <li><span class="font-medium text-violet-600">Payload</span>: the data (<code class="rounded bg-slate-100 px-1 text-[0.85em]">_id</code>, <code class="rounded bg-slate-100 px-1 text-[0.85em]">exp</code>). Anyone can read it, so never put secrets here.</li>
+            <li><span class="font-medium text-sky-600">Signature</span>: proves the server made it. Change one character and verification fails.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="when" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0">
+        <h2 class="text-2xl font-bold text-slate-900">When to use it</h2>
+        
+        
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-5">
+            <h3 class="font-semibold text-slate-900">Use it when</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700"><li class="flex gap-2"><span class="text-emerald-600 font-bold">✓</span><span>The frontend and backend live on different domains or ports.</span></li><li class="flex gap-2"><span class="text-emerald-600 font-bold">✓</span><span>You serve mobile apps or other services, not only browsers.</span></li><li class="flex gap-2"><span class="text-emerald-600 font-bold">✓</span><span>You want to scale servers without a shared session store.</span></li></ul>
+          </div>
+          <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-5">
+            <h3 class="font-semibold text-slate-900">Watch out for</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700"><li class="flex gap-2"><span class="text-rose-600 font-bold">!</span><span>Logout cannot cancel a token early; keep expiry short or add a blocklist.</span></li><li class="flex gap-2"><span class="text-rose-600 font-bold">!</span><span>A token in localStorage can be stolen by an XSS bug; an httpOnly cookie is safer.</span></li><li class="flex gap-2"><span class="text-rose-600 font-bold">!</span><span>Changing JWT_SECRET logs everyone out at once.</span></li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="code" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0">
+        <h2 class="text-2xl font-bold text-slate-900">Implementations</h2>
+        <p class="mt-2 max-w-2xl text-slate-600">Pick one backend and one frontend. All strategies expose the same routes under <code class="rounded bg-slate-100 px-1 text-[0.85em]">/api/user</code>, so any frontend can talk to any backend.</p>
+        
+        <h3 class="mt-8 font-semibold text-slate-900">Backend</h3>
+        <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full min-w-[560px] text-left text-sm">
+            <tbody class="divide-y divide-slate-100 text-slate-600">
+              <tr>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800"><a href="https://github.com/najmul-islam/authentication-authorization/tree/main/jwt-based/api-pattern/backend/express.js" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">Express.js</a></td>
+                <td class="px-4 py-3">Express, Mongoose, auth middleware. The easiest to read.</td>
+                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-600/20">Ready</span></td></tr><tr>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800"><a href="https://github.com/najmul-islam/authentication-authorization/tree/main/jwt-based/api-pattern/backend/node.js" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">Node.js</a></td>
+                <td class="px-4 py-3">Plain http module and MongoDB driver, no framework. Shows what Express does for you.</td>
+                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-600/20">Ready</span></td></tr><tr>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800">Nest.js</td>
+                <td class="px-4 py-3"></td>
+                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-500/20">Planned</span></td></tr><tr>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800">Laravel / PHP</td>
+                <td class="px-4 py-3"></td>
+                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-500/20">Planned</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="mt-8 font-semibold text-slate-900">Frontend</h3>
+        <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full min-w-[560px] text-left text-sm">
+            <tbody class="divide-y divide-slate-100 text-slate-600">
+              <tr>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800"><a href="https://github.com/najmul-islam/authentication-authorization/tree/main/jwt-based/api-pattern/frontend/vanilla.js" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">Vanilla.js (XHR)</a></td>
+                <td class="px-4 py-3">Plain HTML, Bootstrap and XMLHttpRequest. Saves the token, guards the profile page, logout.</td>
+                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-600/20">Ready</span></td></tr><tr>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800">fetch / axios / jQuery</td>
+                <td class="px-4 py-3">The same pages with other request tools.</td>
+                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-500/20">Planned</span></td></tr><tr>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800">React.js</td>
+                <td class="px-4 py-3"></td>
+                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-500/20">Planned</span></td></tr><tr>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800">Vue.js</td>
+                <td class="px-4 py-3"></td>
+                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-500/20">Planned</span></td></tr><tr>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800">Next.js</td>
+                <td class="px-4 py-3"></td>
+                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-500/20">Planned</span></td></tr><tr>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800">Nuxt.js</td>
+                <td class="px-4 py-3"></td>
+                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-500/20">Planned</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="run" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0">
+        <h2 class="text-2xl font-bold text-slate-900">Run it locally</h2>
+        <p class="mt-2 max-w-2xl text-slate-600">You need Node.js, a running MongoDB and VS Code with the Live Server extension.</p>
+        
+        <div class="mt-6 grid gap-8 lg:grid-cols-2">
+          <div>
+            <h3 class="font-semibold text-slate-900">1. Start the backend</h3>
+            <pre class="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-sm leading-6 text-slate-100"><code>cd jwt-based/api-pattern/backend/express.js
+npm install</code></pre>
+            <p class="mt-3 text-sm text-slate-600">Create a <code class="rounded bg-slate-100 px-1 text-[0.85em]">.env</code> file in that folder:</p>
+            <pre class="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-sm leading-6 text-slate-100"><code>PORT=5000
+MONGODB_URI=mongodb://localhost:27017/authentication-authorization
+JWT_SECRET=change-me-to-a-long-random-string
+# only for the node.js backend:
+# DB_NAME=jwt-auth
+# optional, comma separated:
+# CLIENT_URL=http://127.0.0.1:5500</code></pre>
+            <pre class="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-sm leading-6 text-slate-100"><code>npm run dev</code></pre>
+          </div>
+          <div>
+            <h3 class="font-semibold text-slate-900">2. Open the frontend</h3>
+            <p class="mt-2 text-sm text-slate-600">Open <code class="rounded bg-slate-100 px-1 text-[0.85em]">jwt-based/api-pattern/frontend/vanilla.js</code> in VS Code and click <strong>Go Live</strong>. Then:</p>
+            <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm text-slate-600">
+              <li>Register a user.</li>
+              <li>Log in. You land on the profile page.</li>
+              <li>In DevTools → Application → Local Storage, find the <code class="rounded bg-slate-100 px-1 text-[0.85em]">token</code>.</li>
+              <li>Click Logout. The token is gone and the profile page sends you to login.</li>
+            </ol>
+            <div class="mt-6 rounded-xl border p-4 text-sm border-amber-200 bg-amber-50 text-amber-900"><strong>Port 5000 not working?</strong> On some Windows PCs port 5000 is reserved and the server fails with <code class="rounded bg-slate-100 px-1 text-[0.85em]">EACCES</code>. Use another port (e.g. <code class="rounded bg-slate-100 px-1 text-[0.85em]">PORT=5050</code>) and change <code class="rounded bg-slate-100 px-1 text-[0.85em]">API_URL</code> in <code class="rounded bg-slate-100 px-1 text-[0.85em]">script/auth.js</code> to match.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="api" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0">
+        <h2 class="text-2xl font-bold text-slate-900">API reference</h2>
+        <p class="mt-2 max-w-2xl text-slate-600">All strategies expose the same routes under <code class="rounded bg-slate-100 px-1 text-[0.85em]">/api/user</code>, so any frontend can talk to any backend.</p>
+        
+  <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+    <table class="w-full min-w-[640px] text-left text-sm">
+      <thead class="bg-slate-50 text-slate-700"><tr>
+        <th class="px-4 py-3 font-semibold">Route</th>
+        <th class="px-4 py-3 font-semibold">Send</th>
+        <th class="px-4 py-3 font-semibold">Get back</th>
+      </tr></thead>
+      <tbody class="divide-y divide-slate-100 text-slate-600">
+        <tr>
+          <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-800">POST /api/user/register</td>
+          <td class="px-4 py-3"><code class="rounded bg-slate-100 px-1 text-[0.85em]">{ name, email, password }</code></td>
+          <td class="px-4 py-3">201 <code class="rounded bg-slate-100 px-1 text-[0.85em]">{ message, user }</code>, or 400 if a field is missing or the email is taken</td></tr><tr>
+          <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-800">POST /api/user/login</td>
+          <td class="px-4 py-3"><code class="rounded bg-slate-100 px-1 text-[0.85em]">{ email, password }</code></td>
+          <td class="px-4 py-3">200 <code class="rounded bg-slate-100 px-1 text-[0.85em]">{ message, user, token }</code>, or 401 “Invalid email or password”</td></tr><tr>
+          <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-800">GET /api/user/profile</td>
+          <td class="px-4 py-3">Header <code class="rounded bg-slate-100 px-1 text-[0.85em]">Authorization: Bearer &lt;token&gt;</code></td>
+          <td class="px-4 py-3">200 <code class="rounded bg-slate-100 px-1 text-[0.85em]">{ user }</code>, or 401 if the token is missing or invalid</td></tr><tr>
+          <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-800">GET /api/user/logout</td>
+          <td class="px-4 py-3">Nothing</td>
+          <td class="px-4 py-3">200 <code class="rounded bg-slate-100 px-1 text-[0.85em]">{ message }</code>. The real logout is deleting the token on the client.</td></tr>
+      </tbody>
+    </table>
+  </div>
+      </section>
+
+      <section id="try" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0">
+        <h2 class="text-2xl font-bold text-slate-900">Try this</h2>
+        <p class="mt-2 max-w-2xl text-slate-600">Small experiments that make the theory stick.</p>
+        
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          <li class="rounded-xl border border-slate-200 p-5 text-sm text-slate-600"><h3 class="mb-1 font-semibold text-slate-900">Read your token</h3>Paste your token into a JWT decoder. You can read the payload without the secret, which is why it must not hold secrets.</li>
+          <li class="rounded-xl border border-slate-200 p-5 text-sm text-slate-600"><h3 class="mb-1 font-semibold text-slate-900">Break the signature</h3>Change one character of the token in Local Storage and reload the profile. The server answers 401.</li>
+          <li class="rounded-xl border border-slate-200 p-5 text-sm text-slate-600"><h3 class="mb-1 font-semibold text-slate-900">Rotate the secret</h3>Change <code class="rounded bg-slate-100 px-1 text-[0.85em]">JWT_SECRET</code> and restart the server. Every existing token stops working.</li>
+        </ul>
+      </section>
+
+        <nav class="flex justify-between gap-4 border-t border-slate-200 py-10 text-sm">
+          <a href="../index.html" class="rounded-xl border border-slate-200 px-5 py-4 hover:border-indigo-300"><span class="block text-slate-500">← Back</span><span class="font-semibold text-slate-900">Overview</span></a>
+          <a href="../session-based/index.html" class="rounded-xl border border-slate-200 px-5 py-4 text-right hover:border-indigo-300"><span class="block text-slate-500">Next →</span><span class="font-semibold text-slate-900">Session</span></a>
+        </nav>
+      </div>
     </main>
 
-
-    <footer class="bg-[#f8f8f8]">
-        <div class="container mx-auto py-3">
-            <p class="text-center">
-                Copyright © 2024 -
-                <a class="font-semibold" href="mailto:najmulislam519@gmail.com">Najmul Islam</a>
-            </p>
-        </div>
+    <footer class="border-t border-slate-200">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-slate-500 sm:flex-row">
+        <p>© 2024 <a class="font-medium text-slate-700 hover:underline" href="mailto:najmulislam519@gmail.com">Najmul Islam</a> · MIT License</p>
+        <a href="https://github.com/najmul-islam/authentication-authorization/issues" target="_blank" rel="noopener" class="hover:text-slate-800">Report a problem on this page</a>
+      </div>
     </footer>
-</body>
-
+  </body>
 </html>

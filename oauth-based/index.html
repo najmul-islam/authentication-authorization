@@ -1,36 +1,202 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OAuth-based authentication | Authentication &amp; Authorization</title>
+    <meta name="description" content="Users sign in with an account they already have, such as Google or GitHub. The provider proves who they are; your app never sees their password." />
+    <meta name="author" content="Najmul Islam" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" href="../favicon.ico" type="image/x-icon" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <!-- generated page: same layout for every strategy -->
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script
-        src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp,container-queries"></script>
-    <title>Authentication Authorization</title>
-
-</head>
-
-<body>
-    <header class="bg-[#f8f8f8] sticky top-0 z-10">
-        <nav class="container mx-auto py-3 px-4 flex justify-between items-center ">
-            <a href="/" class="text-[#000000] font-semibold hidden md:block">Authentication Authorization</a>
-            <a href="/" class="text-[#000000] font-semibold block md:hidden">Auth</a>
-
-            <a href="https://github.com/najmul-islam/authentication-authorization" target="_blank"><img
-                    src="https://static.cdnlogo.com/logos/g/69/github-icon.svg" width="20" height="20"></a>
-        </nav>
-    </header>
-    <main>O auth based</main>
-
-
-    <footer class="bg-[#f8f8f8]">
-        <div class="container mx-auto py-3">
-            <p class="text-center">
-                Copyright © 2024 -
-                <a class="font-semibold" href="mailto:najmulislam519@gmail.com">Najmul Islam</a>
-            </p>
+  <body class="bg-white text-slate-800 antialiased">
+    <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <a href="../index.html" class="flex shrink-0 items-center gap-2 font-semibold text-slate-900">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-indigo-600 text-sm text-white">A</span>
+          <span class="hidden lg:inline">Authentication &amp; Authorization</span>
+        </a>
+        <div class="flex items-center gap-1 overflow-x-auto text-sm">
+          <a href="../jwt-based/index.html" class="whitespace-nowrap rounded-md px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">JWT</a>
+          <a href="../session-based/index.html" class="whitespace-nowrap rounded-md px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Session</a>
+          <a href="../token-based/index.html" class="whitespace-nowrap rounded-md px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Token</a>
+          <a href="../oauth-based/index.html" aria-current="page" class="whitespace-nowrap rounded-md bg-indigo-50 px-3 py-1.5 font-medium text-indigo-700">OAuth</a>
         </div>
-    </footer>
-</body>
+        <a href="https://github.com/najmul-islam/authentication-authorization" target="_blank" rel="noopener" class="hidden shrink-0 items-center gap-2 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-50 sm:inline-flex"><svg viewBox="0 0 16 16" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+      </nav>
+    </header>
 
+    <main>
+      <section class="border-b border-slate-200 bg-gradient-to-b from-indigo-50/60 to-white">
+        <div class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+          <p class="text-sm text-slate-500"><a href="../index.html" class="hover:text-slate-800">Home</a> <span class="mx-1">/</span> OAuth</p>
+          <div class="mt-3 flex flex-wrap items-center gap-3">
+            <h1 class="text-3xl font-bold text-slate-900 md:text-4xl">OAuth-based authentication</h1>
+            <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-500/20">Planned</span>
+          </div>
+          <p class="mt-4 max-w-3xl text-lg text-slate-600">Users sign in with an account they already have, such as Google or GitHub. The provider proves who they are; your app never sees their password.</p>
+          <p class="mt-4 max-w-3xl text-sm text-slate-500">The code is planned. Read <a href="../jwt-based/index.html" class="font-medium text-indigo-600 hover:underline">JWT</a> or <a href="../session-based/index.html" class="font-medium text-indigo-600 hover:underline">session</a> first: after OAuth finishes, your app still uses one of them.</p>
+        </div>
+      </section>
+
+      <div class="sticky top-[57px] z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+        <div class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 py-2">
+            <a href="#how" class="rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900">How it works</a>
+            <a href="#when" class="rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900">When to use it</a>
+            <a href="#code" class="rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900">Implementations</a>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-6xl px-4">
+        
+      <section id="how" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0">
+        <h2 class="text-2xl font-bold text-slate-900">How it works</h2>
+        <p class="mt-2 max-w-2xl text-slate-600">This is the “authorization code” flow used by “Sign in with Google”. Strictly, OAuth 2.0 grants access; knowing <em>who</em> the user is comes from OpenID Connect on top of it.</p>
+        
+        <ol class="mt-8 space-y-0">
+          
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            <span class="absolute left-4 top-9 h-[calc(100%-2.25rem)] w-px bg-slate-200" aria-hidden="true"></span>
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">1</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-slate-100 text-slate-700 ring-slate-500/20">User</span><span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-sky-50 text-sky-700 ring-sky-600/20">Browser</span>
+                <h3 class="font-semibold text-slate-900">Click “Sign in with Google”</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600">The browser goes to your server, e.g. <code class="rounded bg-slate-100 px-1 text-[0.85em]">GET /auth/google</code>.</div>
+            </div>
+          </li>
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            <span class="absolute left-4 top-9 h-[calc(100%-2.25rem)] w-px bg-slate-200" aria-hidden="true"></span>
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">2</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-indigo-50 text-indigo-700 ring-indigo-600/20">Server</span><span class="text-slate-400">→</span><span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-orange-50 text-orange-700 ring-orange-600/20">Provider</span>
+                <h3 class="font-semibold text-slate-900">Redirect to Google</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600">With <code class="rounded bg-slate-100 px-1 text-[0.85em]">client_id</code>, <code class="rounded bg-slate-100 px-1 text-[0.85em]">redirect_uri</code>, <code class="rounded bg-slate-100 px-1 text-[0.85em]">scope=openid email profile</code> and a random <code class="rounded bg-slate-100 px-1 text-[0.85em]">state</code>.</div>
+            </div>
+          </li>
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            <span class="absolute left-4 top-9 h-[calc(100%-2.25rem)] w-px bg-slate-200" aria-hidden="true"></span>
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">3</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-slate-100 text-slate-700 ring-slate-500/20">User</span><span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-orange-50 text-orange-700 ring-orange-600/20">Provider</span>
+                <h3 class="font-semibold text-slate-900">Log in and approve</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600">The user signs in on Google's own page and agrees to share their email and name.</div>
+            </div>
+          </li>
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            <span class="absolute left-4 top-9 h-[calc(100%-2.25rem)] w-px bg-slate-200" aria-hidden="true"></span>
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">4</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-orange-50 text-orange-700 ring-orange-600/20">Provider</span><span class="text-slate-400">→</span><span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-indigo-50 text-indigo-700 ring-indigo-600/20">Server</span>
+                <h3 class="font-semibold text-slate-900">Come back with a code</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600">Google redirects to <code class="rounded bg-slate-100 px-1 text-[0.85em]">/auth/google/callback?code=…&amp;state=…</code>. Your server checks that <code class="rounded bg-slate-100 px-1 text-[0.85em]">state</code> matches.</div>
+            </div>
+          </li>
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            <span class="absolute left-4 top-9 h-[calc(100%-2.25rem)] w-px bg-slate-200" aria-hidden="true"></span>
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">5</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-indigo-50 text-indigo-700 ring-indigo-600/20">Server</span><span class="text-slate-400">→</span><span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-orange-50 text-orange-700 ring-orange-600/20">Provider</span>
+                <h3 class="font-semibold text-slate-900">Exchange the code</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600">The server sends the code plus <code class="rounded bg-slate-100 px-1 text-[0.85em]">client_secret</code> to Google and gets tokens back. This happens server-to-server, never in the browser.</div>
+            </div>
+          </li>
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            <span class="absolute left-4 top-9 h-[calc(100%-2.25rem)] w-px bg-slate-200" aria-hidden="true"></span>
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">6</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-indigo-50 text-indigo-700 ring-indigo-600/20">Server</span><span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-emerald-50 text-emerald-700 ring-emerald-600/20">Database</span>
+                <h3 class="font-semibold text-slate-900">Find or create the user</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600">Read the email and name, then find the matching user or create one.</div>
+            </div>
+          </li>
+          <li class="relative flex gap-4 pb-8 last:pb-0">
+            
+            <span class="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 text-sm font-semibold text-white">7</span>
+            <div class="min-w-0 pt-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-indigo-50 text-indigo-700 ring-indigo-600/20">Server</span><span class="text-slate-400">→</span><span class="rounded-md px-2 py-0.5 text-xs font-medium ring-1 bg-sky-50 text-sky-700 ring-sky-600/20">Browser</span>
+                <h3 class="font-semibold text-slate-900">Log the user in</h3>
+              </div>
+              <div class="mt-1 text-sm text-slate-600">Start your own session or issue your own JWT. From here on it works like those strategies.</div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="when" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0">
+        <h2 class="text-2xl font-bold text-slate-900">When to use it</h2>
+        
+        
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-5">
+            <h3 class="font-semibold text-slate-900">Use it when</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700"><li class="flex gap-2"><span class="text-emerald-600 font-bold">✓</span><span>You want “Sign in with Google/GitHub” buttons.</span></li><li class="flex gap-2"><span class="text-emerald-600 font-bold">✓</span><span>You do not want to store or reset passwords.</span></li><li class="flex gap-2"><span class="text-emerald-600 font-bold">✓</span><span>You need access to the user's data at the provider (calendar, repos…).</span></li></ul>
+          </div>
+          <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-5">
+            <h3 class="font-semibold text-slate-900">Watch out for</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700"><li class="flex gap-2"><span class="text-rose-600 font-bold">!</span><span>You must register an app with each provider and keep the client secret safe.</span></li><li class="flex gap-2"><span class="text-rose-600 font-bold">!</span><span>Always check the state value and use exact redirect URIs.</span></li><li class="flex gap-2"><span class="text-rose-600 font-bold">!</span><span>The user's email at the provider may change; link accounts by the provider's user ID.</span></li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="code" class="scroll-mt-24 border-t border-slate-200 py-12 first:border-t-0">
+        <h2 class="text-2xl font-bold text-slate-900">Implementations</h2>
+        <p class="mt-2 max-w-2xl text-slate-600">Planned stack: Express with Passport.js (Google and GitHub strategies).</p>
+        
+        <h3 class="mt-8 font-semibold text-slate-900">Backend</h3>
+        <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full min-w-[560px] text-left text-sm">
+            <tbody class="divide-y divide-slate-100 text-slate-600">
+              <tr>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800"><a href="https://github.com/najmul-islam/authentication-authorization/tree/main/oauth-based/api-pattern/backend/node.js" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">Node.js</a></td>
+                <td class="px-4 py-3">The code in this folder is an early Basic Auth draft and does not use OAuth yet.</td>
+                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700 ring-1 ring-rose-600/20">Draft (not this strategy yet)</span></td></tr><tr>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800">Express.js + Passport</td>
+                <td class="px-4 py-3">Google and GitHub login</td>
+                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-500/20">Planned</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="mt-8 font-semibold text-slate-900">Frontend</h3>
+        <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full min-w-[560px] text-left text-sm">
+            <tbody class="divide-y divide-slate-100 text-slate-600">
+              <tr>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800"><a href="https://github.com/najmul-islam/authentication-authorization/tree/main/oauth-based/api-pattern/frontend/vanilla.js" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">Vanilla.js</a></td>
+                <td class="px-4 py-3">Adds “Sign in with…” buttons to the same pages.</td>
+                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700 ring-1 ring-rose-600/20">Draft (not this strategy yet)</span></td></tr>
+            </tbody>
+          </table>
+        </div><div class="mt-6 rounded-xl border p-4 text-sm border-slate-200 bg-slate-50 text-slate-700"><strong>Earlier work:</strong> Passport.js code from an older version of this repo is kept in the tags <a href="https://github.com/najmul-islam/authentication-authorization/tree/archive/08-jwt-passportjs" target="_blank" rel="noopener" class="font-medium text-indigo-600 hover:underline">archive/08-jwt-passportjs</a> and <a href="https://github.com/najmul-islam/authentication-authorization/tree/archive/09-jwt-google-passportjs" target="_blank" rel="noopener" class="font-medium text-indigo-600 hover:underline">archive/09-jwt-google-passportjs</a> (Google login).</div><div class="mt-6 rounded-xl border p-4 text-sm border-sky-200 bg-sky-50 text-sky-900"><strong>What you will need:</strong> an OAuth client ID and secret from the Google Cloud Console (or GitHub → Settings → Developer settings), with the redirect URI set to your callback URL.</div>
+      </section>
+
+        <nav class="flex justify-between gap-4 border-t border-slate-200 py-10 text-sm">
+          <a href="../token-based/index.html" class="rounded-xl border border-slate-200 px-5 py-4 hover:border-indigo-300"><span class="block text-slate-500">← Previous</span><span class="font-semibold text-slate-900">Token</span></a>
+          <a href="../index.html#progress" class="rounded-xl border border-slate-200 px-5 py-4 text-right hover:border-indigo-300"><span class="block text-slate-500">See →</span><span class="font-semibold text-slate-900">Progress</span></a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="border-t border-slate-200">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-slate-500 sm:flex-row">
+        <p>© 2024 <a class="font-medium text-slate-700 hover:underline" href="mailto:najmulislam519@gmail.com">Najmul Islam</a> · MIT License</p>
+        <a href="https://github.com/najmul-islam/authentication-authorization/issues" target="_blank" rel="noopener" class="hover:text-slate-800">Report a problem on this page</a>
+      </div>
+    </footer>
+  </body>
 </html>
