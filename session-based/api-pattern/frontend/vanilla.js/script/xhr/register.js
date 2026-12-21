@@ -19,7 +19,7 @@ register.addEventListener("submit", function (event) {
 
   // Create an XMLHttpRequest instance
   var xhr = new XMLHttpRequest();
-  xhr.open("POST", "http://localhost:5000/api/user/register", true);
+  xhr.open("POST", "http://localhost:5050/api/user/register", true);
 
   // Set the Content-Type header to application/json
   xhr.setRequestHeader("Content-Type", "application/json");

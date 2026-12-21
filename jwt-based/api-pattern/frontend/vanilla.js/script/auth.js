@@ -2,7 +2,7 @@
 // messages, navbar, page guards and logout.
 // Load this file before the page's own script.
 
-var API_URL = "http://localhost:5000/api/user";
+var API_URL = "http://localhost:5050/api/user";
 var TOKEN_KEY = "token";
 var USER_KEY = "user";
 
