@@ -16,7 +16,7 @@ app.use("/api/user", require("./routes/user.route"));
 app.use(require("./middlewares/notfound.middleware"));
 app.use(require("./middlewares/error.middleware"));
 
-const port = process.env.PORT || 5000;
+const port = process.env.PORT || 5050;
 const start = async () => {
   try {
     await database(process.env.MONGODB_URI);

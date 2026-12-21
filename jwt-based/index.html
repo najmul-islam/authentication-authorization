@@ -231,7 +231,7 @@
             <pre class="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-sm leading-6 text-slate-100"><code>cd jwt-based/api-pattern/backend/express.js
 npm install</code></pre>
             <p class="mt-3 text-sm text-slate-600">Create a <code class="rounded bg-slate-100 px-1 text-[0.85em]">.env</code> file in that folder:</p>
-            <pre class="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-sm leading-6 text-slate-100"><code>PORT=5000
+            <pre class="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-sm leading-6 text-slate-100"><code>PORT=5050
 MONGODB_URI=mongodb://localhost:27017/authentication-authorization
 JWT_SECRET=change-me-to-a-long-random-string
 # only for the node.js backend:
@@ -249,7 +249,7 @@ JWT_SECRET=change-me-to-a-long-random-string
               <li>In DevTools → Application → Local Storage, find the <code class="rounded bg-slate-100 px-1 text-[0.85em]">token</code>.</li>
               <li>Click Logout. The token is gone and the profile page sends you to login.</li>
             </ol>
-            <div class="mt-6 rounded-xl border p-4 text-sm border-amber-200 bg-amber-50 text-amber-900"><strong>Port 5000 not working?</strong> On some Windows PCs port 5000 is reserved and the server fails with <code class="rounded bg-slate-100 px-1 text-[0.85em]">EACCES</code>. Use another port (e.g. <code class="rounded bg-slate-100 px-1 text-[0.85em]">PORT=5050</code>) and change <code class="rounded bg-slate-100 px-1 text-[0.85em]">API_URL</code> in <code class="rounded bg-slate-100 px-1 text-[0.85em]">script/auth.js</code> to match.</div>
+            <div class="mt-6 rounded-xl border p-4 text-sm border-amber-200 bg-amber-50 text-amber-900"><strong>Why port 5050?</strong> Port 5000 is reserved on many Windows PCs (the server fails with <code class="rounded bg-slate-100 px-1 text-[0.85em]">EACCES</code>) and is used by AirPlay on macOS. If you choose another <code class="rounded bg-slate-100 px-1 text-[0.85em]">PORT</code>, change <code class="rounded bg-slate-100 px-1 text-[0.85em]">API_URL</code> in <code class="rounded bg-slate-100 px-1 text-[0.85em]">script/auth.js</code> to match.</div>
           </div>
         </div>
       </section>
