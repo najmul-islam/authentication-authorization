@@ -198,12 +198,9 @@
           <table class="w-full min-w-[560px] text-left text-sm">
             <tbody class="divide-y divide-slate-100 text-slate-600">
               <tr>
-                <td class="w-40 px-4 py-3 font-medium text-slate-800"><a href="https://github.com/najmul-islam/authentication-authorization/tree/main/jwt-based/api-pattern/frontend/vanilla.js" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">Vanilla.js (XHR)</a></td>
-                <td class="px-4 py-3">Plain HTML, Bootstrap and XMLHttpRequest. Saves the token, guards the profile page, logout.</td>
+                <td class="w-40 px-4 py-3 font-medium text-slate-800"><a href="https://github.com/najmul-islam/authentication-authorization/tree/main/jwt-based/api-pattern/frontend/vanilla.js" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">Vanilla.js</a></td>
+                <td class="px-4 py-3">Plain HTML and Bootstrap. Saves the token, guards the profile page, logout. Pick the request tool in the navbar: XMLHttpRequest, fetch, axios or jQuery.</td>
                 <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-600/20">Ready</span></td></tr><tr>
-                <td class="w-40 px-4 py-3 font-medium text-slate-800">fetch / axios / jQuery</td>
-                <td class="px-4 py-3">The same pages with other request tools.</td>
-                <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-500/20">Planned</span></td></tr><tr>
                 <td class="w-40 px-4 py-3 font-medium text-slate-800">React.js</td>
                 <td class="px-4 py-3"></td>
                 <td class="w-48 px-4 py-3 text-right"><span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-500/20">Planned</span></td></tr><tr>
@@ -248,6 +245,7 @@ JWT_SECRET=change-me-to-a-long-random-string
               <li>Log in. You land on the profile page.</li>
               <li>In DevTools → Application → Local Storage, find the <code class="rounded bg-slate-100 px-1 text-[0.85em]">token</code>.</li>
               <li>Click Logout. The token is gone and the profile page sends you to login.</li>
+              <li>Switch the request tool in the navbar (fetch, axios, jQuery) and repeat. Compare the files in <code class="rounded bg-slate-100 px-1 text-[0.85em]">script/&lt;tool&gt;/</code>.</li>
             </ol>
             <div class="mt-6 rounded-xl border p-4 text-sm border-amber-200 bg-amber-50 text-amber-900"><strong>Why port 5050?</strong> Port 5000 is reserved on many Windows PCs (the server fails with <code class="rounded bg-slate-100 px-1 text-[0.85em]">EACCES</code>) and is used by AirPlay on macOS. If you choose another <code class="rounded bg-slate-100 px-1 text-[0.85em]">PORT</code>, change <code class="rounded bg-slate-100 px-1 text-[0.85em]">API_URL</code> in <code class="rounded bg-slate-100 px-1 text-[0.85em]">script/auth.js</code> to match.</div>
           </div>

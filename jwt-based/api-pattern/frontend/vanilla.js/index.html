@@ -52,6 +52,12 @@
             <a class="nav-link" href="#" id="logout">Logout</a>
           </li>
         </ul>
+        <select id="tool" class="form-select form-select-sm w-auto ms-3" aria-label="Request tool" title="Request tool">
+          <option value="xhr">XMLHttpRequest</option>
+          <option value="fetch">fetch</option>
+          <option value="axios">axios</option>
+          <option value="jquery">jQuery</option>
+        </select>
       </div>
     </nav>
     <!-- end navbar -->
@@ -59,8 +65,13 @@
     <main class="container py-5 text-center">
       <h1>JWT Auth</h1>
       <p class="lead" id="welcome"></p>
+      <p class="text-muted">
+        Pick a request tool in the navbar (XMLHttpRequest, fetch, axios or jQuery).
+        Every page will then talk to the API with that tool, so you can compare them.
+      </p>
     </main>
 
     <script src="./script/auth.js"></script>
+    <script src="./script/loader.js"></script>
   </body>
 </html>

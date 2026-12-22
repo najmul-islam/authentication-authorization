@@ -23,7 +23,7 @@ if (requireAuth()) {
   };
 
   xhr.onerror = function () {
-    showMessage("Cannot reach the server. Is the backend running?");
+    showMessage(NETWORK_ERROR);
   };
 
   xhr.send();

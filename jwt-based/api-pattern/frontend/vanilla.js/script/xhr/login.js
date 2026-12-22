@@ -3,13 +3,7 @@
 if (requireGuest()) {
   var loginForm = document.getElementById("login");
 
-  // messages passed from other pages through the URL
-  var params = new URLSearchParams(window.location.search);
-  if (params.has("registered")) {
-    showMessage("Registration successful. Please log in.", "success");
-  } else if (params.has("expired")) {
-    showMessage("Your session has expired. Please log in again.", "info");
-  }
+  showLoginNotice();
 
   loginForm.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -42,7 +36,7 @@ if (requireGuest()) {
 
     xhr.onerror = function () {
       button.disabled = false;
-      showMessage("Cannot reach the server. Is the backend running?");
+      showMessage(NETWORK_ERROR);
     };
 
     xhr.send(JSON.stringify(loginData));

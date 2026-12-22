@@ -31,7 +31,7 @@
     <title>Profile | JWT Auth</title>
   </head>
 
-  <body>
+  <body data-page="profile">
     <!-- start navbar -->
     <!-- data-auth="guest": only when logged out, data-auth="user": only when logged in -->
     <nav class="navbar navbar-expand bg-body-tertiary">
@@ -52,6 +52,12 @@
             <a class="nav-link" href="#" id="logout">Logout</a>
           </li>
         </ul>
+        <select id="tool" class="form-select form-select-sm w-auto ms-3" aria-label="Request tool" title="Request tool">
+          <option value="xhr">XMLHttpRequest</option>
+          <option value="fetch">fetch</option>
+          <option value="axios">axios</option>
+          <option value="jquery">jQuery</option>
+        </select>
       </div>
     </nav>
     <!-- end navbar -->
@@ -65,10 +71,12 @@
           <h5>Name: <span id="name">Loading...</span></h5>
           <h6>Email: <span id="email">Loading...</span></h6>
         </div>
+        <p id="tool-info" class="text-center text-muted small mt-5"></p>
       </div>
     </main>
 
     <script src="./script/auth.js"></script>
-    <script src="./script/xhr/profile.js"></script>
+    <!-- loads script/<tool>/profile.js for the tool picked in the navbar -->
+    <script src="./script/loader.js"></script>
   </body>
 </html>

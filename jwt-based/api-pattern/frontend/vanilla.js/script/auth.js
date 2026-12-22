@@ -50,7 +50,20 @@ function showMessage(text, type) {
   box.textContent = text;
 }
 
-// read the "message" field from an error response
+// shown by every tool when the request never reaches the server
+var NETWORK_ERROR = "Cannot reach the server. Is the backend running?";
+
+// login page: show a notice passed through the URL by another page
+function showLoginNotice() {
+  var params = new URLSearchParams(window.location.search);
+  if (params.has("registered")) {
+    showMessage("Registration successful. Please log in.", "success");
+  } else if (params.has("expired")) {
+    showMessage("Your session has expired. Please log in again.", "info");
+  }
+}
+
+// XHR only: read the "message" field from an error response
 function errorMessage(xhr) {
   try {
     var data = JSON.parse(xhr.responseText);

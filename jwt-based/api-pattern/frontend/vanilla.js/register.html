@@ -31,7 +31,7 @@
     <title>Register | JWT Auth</title>
   </head>
 
-  <body>
+  <body data-page="register">
     <!-- start navbar -->
     <!-- data-auth="guest": only when logged out, data-auth="user": only when logged in -->
     <nav class="navbar navbar-expand bg-body-tertiary">
@@ -52,6 +52,12 @@
             <a class="nav-link" href="#" id="logout">Logout</a>
           </li>
         </ul>
+        <select id="tool" class="form-select form-select-sm w-auto ms-3" aria-label="Request tool" title="Request tool">
+          <option value="xhr">XMLHttpRequest</option>
+          <option value="fetch">fetch</option>
+          <option value="axios">axios</option>
+          <option value="jquery">jQuery</option>
+        </select>
       </div>
     </nav>
     <!-- end navbar -->
@@ -63,7 +69,7 @@
         <div class="col-md-6 col-sm-8">
           <div id="message" class="d-none" role="alert"></div>
 
-          <form id="register">
+          <form id="register" method="post">
             <div class="mb-3">
               <label for="name" class="form-label">Name</label>
               <input type="text" class="form-control" id="name" name="name" required />
@@ -78,14 +84,16 @@
               <label for="password" class="form-label">Password</label>
               <input type="password" class="form-control" id="password" name="password" required />
             </div>
-            <button type="submit" class="btn btn-primary">Register</button>
+            <button type="submit" class="btn btn-primary" disabled>Register</button>
           </form>
         </div>
+        <p id="tool-info" class="text-center text-muted small mt-5"></p>
       </div>
     </main>
     <!-- end main content -->
 
     <script src="./script/auth.js"></script>
-    <script src="./script/xhr/register.js"></script>
+    <!-- loads script/<tool>/register.js for the tool picked in the navbar -->
+    <script src="./script/loader.js"></script>
   </body>
 </html>

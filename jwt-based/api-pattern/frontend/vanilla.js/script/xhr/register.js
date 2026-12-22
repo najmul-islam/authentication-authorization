@@ -32,7 +32,7 @@ if (requireGuest()) {
 
     xhr.onerror = function () {
       button.disabled = false;
-      showMessage("Cannot reach the server. Is the backend running?");
+      showMessage(NETWORK_ERROR);
     };
 
     xhr.send(JSON.stringify(data));
